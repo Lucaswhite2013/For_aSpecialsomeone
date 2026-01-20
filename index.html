@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffe6f2);
+    color: #4a2c3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box {
+    text-align: center;
+    padding: 26px;
+    border-radius: 25px;
+    background: #fff0f6;
+    box-shadow: 0 0 30px rgba(255,182,193,0.6);
+    max-width: 92%;
+}
+
+h1 { font-size: 24px; }
+p { font-size: 18px; }
+
+button {
+    padding: 14px 26px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    background: #ffb6c1;
+    color: #4a2c3a;
+    cursor: pointer;
+}
+
+button:active { transform: scale(0.95); }
+
+#flow {
+    position: absolute;
+    inset: 0;
+    padding: 26px;
+    overflow-y: auto;
+    display: none;
+}
+
+.line {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.final {
+    margin-top: 35px;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    color: #d63384;
+}
+
+.thankyou {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ffe6f2, #ffd6e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="screen" id="main">
+    <div class="box">
+        <h1>Is Jázmin fit to be a girlfriend?</h1>
+        <button onclick="firstYes()">Yes</button>
+        <button onclick="firstNo()">No</button>
+    </div>
+</div>
+
+<div id="flow"></div>
+
+<script>
+const reasons1 = [
+"She is kind","She is caring","She listens","She understands","She is patient","She is loyal",
+"She is trustworthy","She is funny","She is warm","She is gentle","She is strong",
+"She supports dreams","She gives comfort","She notices details","She remembers important things",
+"She respects boundaries","She has empathy","She is honest","She is real","She is thoughtful",
+"She is dependable","She is emotionally safe","She is affectionate","She is playful","She is mature",
+"She brings calm","She brings peace","She brings happiness","She creates safety",
+"She makes people feel seen","She makes people feel wanted","She makes people feel valued",
+"She stays","She chooses effort","She chooses loyalty","She grows","She learns","She forgives",
+"She understands silence","She understands words","She gives reassurance",
+"She inspires growth","She is considerate","She is reliable",
+"She makes someone feel enough","She makes someone feel loved","She makes someone feel special"
+];
+
+const reasons2 = [
+"I did this because I trust you",
+"Because I felt safe with you",
+"Because I could cry my heart out to you",
+"Because you listened without judging",
+"Because you stayed when I was weak",
+"Because you made hard days lighter",
+"Because you played with me and made me laugh",
+"Because I could be myself with you",
+"Because you never made me feel small",
+"Because I trusted you with my feelings",
+"Because you were there when I needed someone",
+"Because you mattered to me",
+"Because you still matter to me"
+];
+
+function firstYes() {
+    main.innerHTML = `
+        <div class="box">
+            <h1>Good choice 💕</h1>
+            <p>Do you know why?</p>
+            <button onclick="startReasons()">Yes</button>
+            <button onclick="startReasons()">No</button>
+        </div>
+    `;
+}
+
+function firstNo() {
+    main.innerHTML = `
+        <div class="box">
+            <h1>Is Jázmin fit to be a girlfriend?</h1>
+            <p>Wrong answer. Try again.</p>
+            <button onclick="firstYes()">Yes</button>
+            <button onclick="firstYes()">Yes</button>
+        </div>
+    `;
+}
+
+function startReasons() {
+    main.style.display = "none";
+    flow.style.display = "block";
+    let i = 0;
+
+    const interval = setInterval(() => {
+        const d = document.createElement("div");
+        d.className = "line";
+        d.textContent = reasons1[i];
+        flow.appendChild(d);
+        flow.scrollTop = flow.scrollHeight;
+        i++;
+        if (i === reasons1.length) {
+            clearInterval(interval);
+            showSpecial();
+        }
+    }, 120);
+}
+
+function showSpecial() {
+    const end = document.createElement("div");
+    end.className = "final";
+    end.textContent = "You are a special girl 💖";
+    flow.appendChild(end);
+    setTimeout(showWhyScreen, 1800);
+}
+
+function showWhyScreen() {
+    flow.style.display = "none";
+    document.body.innerHTML += `
+        <div class="screen" id="whyScreen">
+            <div class="box">
+                <h1>Do you know why I did this?</h1>
+                <button onclick="youDontKnow()">Yes</button>
+                <button onclick="youDontKnow()">No</button>
+            </div>
+        </div>
+    `;
+}
+
+function youDontKnow() {
+    const why = document.getElementById("whyScreen");
+    if (why) why.remove();
+
+    const msg = document.createElement("div");
+    msg.className = "screen";
+    msg.innerHTML = `
+        <div class="box">
+            <h1>You don’t know, silly 😺</h1>
+        </div>
+    `;
+    document.body.appendChild(msg);
+
+    setTimeout(() => {
+        msg.remove();
+        startFinalReasons();
+    }, 1600);
+}
+
+function startFinalReasons() {
+    flow.innerHTML = "";
+    flow.style.display = "block";
+    let i = 0;
+
+    const interval = setInterval(() => {
+        const d = document.createElement("div");
+        d.className = "line";
+        d.textContent = reasons2[i];
+        flow.appendChild(d);
+        flow.scrollTop = flow.scrollHeight;
+        i++;
+        if (i === reasons2.length) {
+            clearInterval(interval);
+            setTimeout(showThankYou, 2000);
+        }
+    }, 150);
+}
+
+function showThankYou() {
+    flow.style.display = "none";
+    const t = document.createElement("div");
+    t.className = "thankyou";
+    t.innerHTML = `
+        <div>
+            <h1>Thank you.</h1>
+            <p>
+                For being someone I could trust,<br>
+                cry with, laugh with,<br>
+                and feel safe with.
+            </p>
+        </div>
+    `;
+    document.body.appendChild(t);
+}
+</script>
+
+</body>
+</html>
